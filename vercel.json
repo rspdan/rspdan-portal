@@ -1,0 +1,34 @@
+{
+  "redirects": [
+    {
+      "source": "/log/NOW_ANTHROPOLOGY_008_TheMapThatMapsItself_Stan_033126.md",
+      "destination": "/journal/008",
+      "permanent": false
+    },
+    {
+      "source": "/mail/NOW_ANTHROPOLOGY_009_TheSystemThatCheckedItself_Joint_040126.md",
+      "destination": "/journal/009",
+      "permanent": false
+    },
+    {
+      "source": "/log/VISUAL_STYLE_rspdan_Stan_033126.md",
+      "destination": "/relay/VISUAL_STYLE_rspdan_Stan_033126.md",
+      "permanent": false
+    },
+    {
+      "source": "/log/:record*",
+      "destination": "/logs#legacy",
+      "permanent": false
+    },
+    {
+      "source": "/mail/:record*",
+      "destination": "/logs#legacy",
+      "permanent": false
+    },
+    {
+      "source": "/api/search-index.json",
+      "destination": "/nestnet#legacy-search",
+      "permanent": false
+    }
+  ]
+}
