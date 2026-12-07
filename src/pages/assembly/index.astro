@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FieldPage from '../../components/FieldPage.astro';
+---
+<BaseLayout title="Assembly" description="Sign-in entrances to the Nest Crew’s private working room." lastUpdated="December 7, 2026">
+  <FieldPage label="Nest · private working room" title="Assembly" intro="This is the entrance to the Crew’s working room. Sign-in and room access are unchanged.">
+    <section class="field-band room-doors" aria-labelledby="door-heading">
+      <h2 id="door-heading">Two entrances, one room</h2>
+      <p><a href="https://assembly.rspdan.com/">Open Assembly</a> on the Nest domain.</p>
+      <p><a href="https://nest-assembly.rspdan.chatgpt.site/">Use the original Sites entrance</a> if you already have it bookmarked or prefer to sign in there.</p>
+      <p>Both links require an authorized account. No Crew records are hosted on this page.</p>
+    </section>
+  </FieldPage>
+</BaseLayout>
+<style>
+.room-doors{border-left:3px solid #688578;padding-left:1rem}
+.room-doors a{text-decoration:underline;text-underline-offset:.2em}
+</style>

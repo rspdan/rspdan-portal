@@ -31,8 +31,8 @@ if (!lastUpdated) console.warn(`[last-updated gate] "${title}": no lastUpdated d
         <a href="/#work">Work</a>
         <a href="/#about">About</a>
         <a href="/research">Research</a>
-        <a href="/nest">NEST</a>
-        <a href="/journal">Journal</a>
+        <a href="/nest">Nest</a>
+        <a href="/journal">Journal archive</a>
 
       </div>
     </div>
@@ -84,6 +84,8 @@ if (!lastUpdated) console.warn(`[last-updated gate] "${title}": no lastUpdated d
     transition: color 0.2s;
   }
   .nav-links a:hover { color: var(--forest); }
+  a:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+  @media(prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
 
   /* === FOOTER === */
   .site-footer {
@@ -107,7 +109,9 @@ if (!lastUpdated) console.warn(`[last-updated gate] "${title}": no lastUpdated d
 
   /* === MOBILE NAV === */
   @media (max-width: 600px) {
-    .nav-links { gap: 1.25rem; }
-    .nav-links a { font-size: 0.8rem; }
+    .nav-inner { height:auto; min-height:56px; flex-wrap:wrap; justify-content:flex-start; gap:.25rem 1rem; padding-block:.42rem; }
+    .nav-links { flex-wrap:wrap; gap:.04rem .6rem; }
+    .nav-links a { font-size:.88rem; padding:.4rem .05rem; }
+    html { scroll-padding-top: 7rem; }
   }
 </style>

@@ -9,7 +9,14 @@
  * Trip STN2 041226
  */
 
+import index from 'virtual:nest-server-search-index';
+
 export const prerender = false;
+
+const PRIVATE_JSON = {
+  'Content-Type': 'application/json',
+  'Cache-Control': 'private, no-store',
+};
 
 const VECTOR_URL = import.meta.env.UPSTASH_VECTOR_REST_URL || process.env.UPSTASH_VECTOR_REST_URL || '';
 const VECTOR_TOKEN = import.meta.env.UPSTASH_VECTOR_REST_TOKEN || process.env.UPSTASH_VECTOR_REST_TOKEN || '';
@@ -132,13 +139,13 @@ export async function GET({ request }) {
   
   if (!SEARCH_KEY || key !== SEARCH_KEY) {
     return new Response(JSON.stringify({ error: 'unauthorized' }), {
-      status: 401, headers: { 'Content-Type': 'application/json' }
+      status: 401, headers: PRIVATE_JSON
     });
   }
   
   if (!query || query.trim().length === 0) {
     return new Response(JSON.stringify({ error: 'missing query parameter q' }), {
-      status: 400, headers: { 'Content-Type': 'application/json' }
+      status: 400, headers: PRIVATE_JSON
     });
   }
 
@@ -147,9 +154,6 @@ export async function GET({ request }) {
     let semanticResults = [];
     
     if (mode === 'keyword' || mode === 'hybrid') {
-      const indexUrl = new URL('/api/search-index.json', url.origin);
-      const indexRes = await fetch(indexUrl.toString());
-      const index = await indexRes.json();
       const terms = query.toLowerCase().split(/\s+/).filter(t => t.length > 1);
       keywordResults = await keywordSearch(terms, index, limit);
     }
@@ -176,12 +180,12 @@ export async function GET({ request }) {
       total: results.length,
       results,
     }), {
-      status: 200, headers: { 'Content-Type': 'application/json' }
+      status: 200, headers: PRIVATE_JSON
     });
     
   } catch (err) {
     return new Response(JSON.stringify({ error: 'search failed', detail: err.message }), {
-      status: 500, headers: { 'Content-Type': 'application/json' }
+      status: 500, headers: PRIVATE_JSON
     });
   }
 }

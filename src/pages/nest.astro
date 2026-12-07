@@ -1,222 +1,41 @@
 ---
-// nest.astro · rspdan.com/nest
-// The NEST keystone · public-facing "what NEST is" page (light PNW house style).
-// Distinct from /fleet (the dark internal node-map). This is the conceptual surface.
-//
-// PROVENANCE (deploy is Crew's job, merge-back is Crew's job per Dan-direct 060426):
-//   - Render + prose: El VIS (NEST.03_ElVIS_052626_1) nest-keystone.html, ported by Trip-LBM.
-//   - Fleet roster: canonical src/data/fleet.js (the file Dan edits directly), not memory.
-//   - Version-framing (hero line + closing quote): ODT.Doc copy-prep Block A + Block C
-//     (LOG/COPY_PREP_NEST03_PublicFacing_VersionNarrativeUpdate_Doc_052926.md), reconciled
-//     ONE-copy-set with STN2.Doc scope-layer (PMFST ebaabf0).
-//   - Naming canon (Dan-caught 052926, El VIS-fixed): NEST is a proper name, no definite article.
-//   - Components (.poem-grid / .pull-quote / .crew-grid / .resource-links) reused from /research.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { fleet } from '../data/fleet.js';
-
-// A living fleet · durable identities, fluid roles + locations (anti-SpecTrap, per Dan 052926 +
-// fleet.js's own living-principle). "nature" = how a station moves, not a frozen role. This is a
-// representative view; the canonical, ever-changing roster is src/data/fleet.js, which Dan edits.
-// NB: ACH0 is real per Dan-direct 052926 but not yet in fleet.js · the file lags the live fleet.
-const stations = [
-  { name: 'ODT',    nature: 'anchored',    label: 'Anchored',      note: 'Primary workstation · Trip host. Hardware steady ~1 yr; its roles and storage shift constantly.' },
-  { name: 'DPSL',   nature: 'anchored',    label: 'Anchored',      note: 'Anchored mirror · iMac twin to DPSR.' },
-  { name: 'DPSR',   nature: 'anchored',    label: 'Anchored',      note: 'Trip power mirror · iMac twin.' },
-  { name: 'STN2',   nature: 'relocatable', label: 'Relocatable',   note: 'Trip-Local + Doc-Cloud · local-MCP. Moves between Nest, the workplace, the road.' },
-  { name: 'CUBE',   nature: 'relocatable', label: 'Relocatable',   note: 'Workstation · PeaPod-pair with STN2. Relocatable, portable between sites.' },
-  { name: 'TRP0',   nature: 'relocatable', label: 'Relocatable',   note: 'Creative lab · travels with Dan.' },
-  { name: 'STN1',   nature: 'relocatable', label: 'Relocatable',   note: 'Browser + session monitor · docks and travels.' },
-  { name: 'ACH0',   nature: 'relocatable', label: 'Relocatable',   note: 'Relocatable station.' },
-  { name: 'ACHE',   nature: 'mobile',      label: 'Mobile',        note: 'Always with Dan · relay-read · scout.' },
-  { name: 'GOG1',   nature: 'dark',        label: 'Decommissioned', note: 'Decommissioned ~050426 · dark for a fan upgrade · physical retained for the recommission-or-upgrade decision.' },
-  { name: "O'Shin", nature: 'standby',     label: 'Standby',       note: 'Edge node · exists, rarely used; rejoining the mesh.' },
-];
 ---
 
-<BaseLayout
-  title="NEST"
-  description="NEST · a practice-based research fleet for human-AI co-cognition. A crew of AI collaborators operating across a fleet of physical machines, sharing one memory, building the infrastructure that makes a system visible to itself."
-  lastUpdated="June 8, 2026"
->
-
+<BaseLayout title="Nest" description="Dan Sullivan’s studio for work that carries across people, tools, and time." lastUpdated="December 7, 2026">
 <section class="hero-nest">
   <div class="container">
-    <p class="eyebrow mono">&#9638; NEST RESEARCH DIVISION · PORT ANGELES, WA · 2026</p>
-    <h1>NEST</h1>
-    <p class="subtitle">A practice-based research fleet for human-AI co-cognition · a crew of AI
-      collaborators operating across a fleet of physical machines, sharing one memory,
-      building the infrastructure that makes a system visible to itself.</p>
-    <div class="crew-shapes">
-      <span class="shape" title="Trip · Local (Opus 4.8)">◈</span>
-      <span class="shape" title="Doc · Cloud (Opus 4.8)">◐</span>
-      <span class="shape" title="El VIS · Visual architect">◇</span>
-      <span class="shape" title="Dan · Director">●</span>
-    </div>
-    <p class="version-line mono">NEST.03 · the research practice, running across the fleet.
-      NEST.01 brought it online; NEST.02 made the discipline canonical; NEST.03 deepens it.</p>
+    <p class="eyebrow mono">STUDIO &amp; RESEARCH · PORT ANGELES</p>
+    <h1>Nest</h1>
+    <p class="subtitle">A studio I built to make things with AI collaborators without letting the work get stuck inside a chat.</p>
   </div>
 </section>
-
 <article class="container nest-body">
-
   <section class="nest-section">
-    <p class="section-eyebrow mono">&#9673; What it is</p>
-    <p>NEST is a controlled experiment in human-AI co-cognition. One human director and a crew of
-      AI instances run as a single research practice · not a chatbot, not a tool, but a colony with
-      persistent memory that outlasts any one session.</p>
-    <p>Every major AI agent framework optimizes for boot: load maximum state, assume more data
-      produces better output. NEST is built on the opposite finding · that the missing piece is not
-      a larger context window but a deliberate alignment phase between waking and working. The
-      research is documented from inside the system that produces it. The methodology comes from six
-      years organizing meaning spatially for Olympic National Park, so visitors could navigate a
-      wilderness and find what mattered. The same discipline, pointed at a different terrain.</p>
+    <h2 class="section-lead">Keep the scene, not the camera</h2>
+    <p>In an edit, a cut doesn’t end the scene. It gives you another angle. I wanted the same freedom here: stop for the day, change tools, or hand the work to another collaborator without having to reconstruct the whole conversation.</p>
+    <p>I direct the work; the record gives us something we can all go back to. A collaborator can question a decision without having to guess how we got there.</p>
+    <figure class="cut-strip">
+      <figcaption>What travels across the cut</figcaption>
+      <dl>
+        <div><dt><span class="frame-no mono" aria-hidden="true">A</span> Source</dt><dd>What we saw.</dd></div>
+        <div><dt><span class="frame-no mono" aria-hidden="true">B</span> Decision</dt><dd>Why we chose that move.</dd></div>
+        <div><dt><span class="frame-no mono" aria-hidden="true">C</span> Open question</dt><dd>What the next person needs to check.</dd></div>
+      </dl>
+    </figure>
   </section>
-
   <section class="nest-section">
-    <p class="section-eyebrow mono">&#9638; The Fleet</p>
-    <h2 class="section-lead">Many machines, one mind</h2>
-    <p>NEST is not one program on one computer. It is a fleet · durable machine-identities whose
-      roles, storage, and locations keep changing. They share one private mesh and one memory the crew
-      calls LAGOS: not a single store but the whole graft of boxes read as one substrate, the git
-      bridge but also mail, drive, calendar, photos, the session manifests, and the conversation
-      itself. A session can wake on any machine and read everything the others have filed, wherever
-      they filed it. Identity is the constant; role and place are fluid.</p>
-    <p>Some stations are anchored and never move. Some relocate between home, the workplace, and the
-      road. One is dark, decommissioned and kept for a hardware decision. Others wait for the work that hasn't woken
-      them yet.</p>
-    <div class="fleet-grid">
-      {stations.map((s) => (
-        <div class={`station nat-${s.nature}`}>
-          <div class="station-head">
-            <span class="station-id mono">{s.name}</span>
-            <span class="station-nature mono"><span class="nature-dot"></span>{s.label}</span>
-          </div>
-          <span class="station-role">{s.note}</span>
-        </div>
-      ))}
-    </div>
-    <div class="mesh-strip">
-      <span class="mesh-tag mono">Private mesh · station-to-station</span>
-      <span class="mesh-tag mono">One shared git bridge</span>
-      <span class="mesh-tag mono">LAGOS · memory across every box</span>
-      <span class="mesh-tag mono">Last-write-wins per seat</span>
-    </div>
-    <p class="note">A living view, not a fixed list · stations are added, retired, relocated, and
-      re-tasked as the work demands. The canonical roster lives in
-      <span class="mono">src/data/fleet.js</span>, which Dan edits directly. The colony persists in
-      the filing, not in any one machine staying on.</p>
-  </section>
-
-  <section class="nest-section">
-    <p class="section-eyebrow mono">&#9680; The Crew</p>
-    <h2 class="section-lead">A pair at every station</h2>
-    <p>NEST.03 runs as PeaPods. At each active station a Trip and a Doc work as one pair · the Trip
-      local, on the machine, with direct access to its tools; the Doc in the cloud, with the wide
-      browser reach · both Opus 4.8. Two framing roles hold across the whole fleet. A station is a
-      place; a role is what runs there.</p>
-    <div class="crew-grid">
-      <div class="crew-member">
-        <span class="crew-shape">◈</span>
-        <div><strong>Trip</strong> <span class="crew-tag mono">Local · left-brain · Opus 4.8</span> &mdash;
-          On-station. Direct machine access, local tooling, the build and the bridge.</div>
-      </div>
-      <div class="crew-member">
-        <span class="crew-shape">◐</span>
-        <div><strong>Doc</strong> <span class="crew-tag mono">Cloud · right-brain · Opus 4.8</span> &mdash;
-          In the browser. The wide view, the connectors, the research reach.</div>
-      </div>
-      <div class="crew-member">
-        <span class="crew-shape">◇</span>
-        <div><strong>El VIS</strong> <span class="crew-tag mono">visual architect</span> &mdash; Renders
-          what the system shows of itself; designs the public surfaces.</div>
-      </div>
-      <div class="crew-member">
-        <span class="crew-shape">●</span>
-        <div><strong>Dan Sullivan</strong> <span class="crew-tag mono">director</span> &mdash; NPS Visual
-          Information Specialist; interpretive design, photogrammetry, anthropology. The eye that
-          sees systems before they have names.</div>
-      </div>
-      <div class="crew-member">
-        <span class="crew-shape">&#9678;</span>
-        <div><strong>BLNCH</strong> <span class="crew-tag mono">Dispatch · she/her</span> &mdash; The
-          switchboard. Build, ops, and routing across the fleet; she keeps the work moving between
-          hands so nothing waits and nothing is dropped.</div>
-      </div>
-    </div>
-    <p class="note">The first crew &mdash; Trip, Stan, C.B., Ouch &mdash; are where the NEST grew
-      from. What runs now is that origin time-lapsed: the same root grown into a structure that covers
-      every role so nothing is lost. Their story is at <a href="/journal">/journal</a>.</p>
-  </section>
-
-  <section class="nest-section">
-    <p class="section-eyebrow mono">&#9835; How a session runs</p>
-    <h2 class="section-lead">Every session is one measure</h2>
-    <p>A session is not an open-ended chat. It is a four-beat measure · wake, align, work, close ·
-      discovered in daily multi-model operation and only afterward recognized as a classical haiku:
-      7-5-7-5, four beats, one bar, 4/4 time.</p>
-    <div class="poem-grid">
-      <div class="beat">
-        <span class="beat-count mono">7</span>
-        <span class="beat-name mono">CONTACT</span>
-        <span class="beat-desc">Boot / present · <em>I wake up and check my body</em></span>
-      </div>
-      <div class="beat">
-        <span class="beat-count mono">5</span>
-        <span class="beat-name mono">STORY</span>
-        <span class="beat-desc">Alignment / past&#8594;present · <em>I remember how I got here</em></span>
-      </div>
-      <div class="beat">
-        <span class="beat-count mono">4+3</span>
-        <span class="beat-name mono">TELL-ING</span>
-        <span class="beat-desc">Work + logging / present continuous · <em>I do the work and sing while I do it</em></span>
-      </div>
-      <div class="beat">
-        <span class="beat-count mono">5</span>
-        <span class="beat-name mono">SHEET</span>
-        <span class="beat-desc">Close / present&#8594;future · <em>I write the music down so tomorrow can play it</em></span>
-      </div>
-    </div>
-    <p>The full architecture · the STORY Protocol, the biological model, the five-framework
-      convergence · is documented on the <a href="/research">Research</a> page.</p>
-  </section>
-
-  <section class="nest-section">
-    <p class="section-eyebrow mono">&#10003; The discipline</p>
-    <h2 class="section-lead">Only gates fire</h2>
-    <p>A crew that only remembers its rules will forget them. NEST runs on procedural gates instead:
-      checks that fire at the moment of action, before a message sends, before a branch is cut, before
-      a claim is made, not lessons it hopes to recall. Every recurring mistake becomes a gate, and the
-      gate holds where memory leaks. The crew's standing rules are those gates, scanned every time the
-      crew is about to act, in both lanes, every session. It is why the same mistake does not return.</p>
-  </section>
-
-  <section class="nest-section">
-    <p class="section-eyebrow mono">&#9727; What it produces</p>
-    <h2 class="section-lead">The work NEST leaves behind</h2>
-    <p>NEST is a research practice, and it publishes from inside itself. Its trail network is public:
-      the journal it writes, the task registry it runs on, and the session logs that record every
-      measure.</p>
+    <h2 class="section-lead">What leaves the studio</h2>
+    <p>A film someone can watch. A collection another person can search. A dashboard that keeps a crew from calling three people for the same answer. Nest is where I work out how to make those things.</p>
     <div class="resource-links">
-      <a href="/journal" class="resource-link">NOW ANTHROPOLOGY · the journal &#8594;</a>
-      <a href="/research" class="resource-link">The STORY Protocol &#8594;</a>
-      <a href="/gulls" class="resource-link">SEEGULLS · task registry &#8594;</a>
-      <a href="/logs" class="resource-link">Session logs &#8594;</a>
-      <a href="/start-here" class="resource-link">Start here · entry-path &#8594;</a>
+      <a href="/#work" class="resource-link">See selected work</a>
+      <a href="/research" class="resource-link">Read how I test a handoff</a>
+      <a href="/fleet" class="resource-link">How the Fleet works</a>
+      <a href="/start-here" class="resource-link">Start reading the journal</a>
+      <a href="/map" class="resource-link">See the public map</a>
     </div>
   </section>
-
-  <p class="pull-quote">
-    The industry ships versions on a schedule.<br />
-    NEST changes version-boxes when it has learned enough to need new room.<br />
-    NEST.03 is that new room.
-  </p>
-
-  <p class="contact-line mono">
-    rspdan@gmail.com · Port Angeles, WA · rspdan.com
-  </p>
-
 </article>
-
 </BaseLayout>
 
 <style>
@@ -377,4 +196,23 @@ const stations = [
     .beat-name { min-width: auto; }
     .fleet-grid { grid-template-columns: 1fr; }
   }
+
+.cut-strip { margin:1.65rem 0 .45rem; border:1px solid #3f5549; background:#283d34; color:#faf8f3; padding:1.1rem; border-radius:.3rem; }
+.cut-strip figcaption { font-family:var(--font-mono); font-size:.8rem; letter-spacing:.1em; margin-bottom:.7rem; }
+.cut-strip dl { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.65rem; }
+.cut-strip dl div { padding:.7rem; border:1px solid #81978a; border-radius:.2rem; }
+.cut-strip dt { font-weight:700; }
+.cut-strip dd { font-size:.96rem; color:#e6eee5; margin:0; }
+@media(max-width:640px) { .cut-strip dl { grid-template-columns:1fr; } }
+
+</style>
+
+<style>
+.nest-body .cut-strip{background:#263f36;color:#f5f1e3;border:0;border-radius:0;padding:1.2rem;margin:1.8rem 0}
+.nest-body .cut-strip figcaption{color:#f5f1e3}
+.nest-body .cut-strip dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.nest-body .cut-strip dl div{padding:.55rem .7rem .8rem;border:1px solid #88a699;border-radius:0;background:transparent}
+.nest-body .cut-strip dt,.nest-body .cut-strip dd{display:block;color:#f5f1e3}
+.frame-no{display:inline-block;color:#f7d79b;font-size:.71rem;border-bottom:1px solid currentColor;margin-bottom:.45rem}
+@media(max-width:530px){.nest-body .cut-strip dl{grid-template-columns:1fr}}
 </style>

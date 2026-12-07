@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, existsSync } from 'fs';
+import { readFileSync, writeFileSync, existsSync, rmSync } from 'fs';
 
 // Patch the Astro/Vercel adapter runtime spec.
 // The current @astrojs/vercel v7 build emitted nodejs18.x on Node 24.
@@ -22,3 +22,12 @@ for (const p of targets) {
   patched++;
 }
 console.log(`[patch-runtime] done. ${patched} file(s) patched.`);
+
+
+// Keep source records in Git for continuity, but never publish these payloads
+// as anonymous static assets. Routes provide notices and links instead.
+for (const path of ['log', 'mail', 'api/search-index.json']) {
+  const generated = '.vercel/output/static/' + path;
+  rmSync(generated, { recursive: true, force: true });
+  if (existsSync(generated)) throw new Error('Excluded archive still in static output: ' + path);
+}

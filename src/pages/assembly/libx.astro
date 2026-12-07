@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="LIBX" description="A shelf for work selected from Nest’s library." lastUpdated="December 6, 2026">
+  <section class="shelf container">
+    <p class="eyebrow mono">NEST · LIBRARY</p>
+    <h1>LIBX</h1>
+    <p>A shelf for things we choose to share from Nest’s library. The working records stay in Assembly.</p>
+    <p class="status">No material has been selected for this shelf yet.</p>
+    <a href="/assembly">Open Assembly (sign-in required)</a>
+  </section>
+</BaseLayout>
+
+<style>
+.shelf { padding-top:clamp(3rem,9vw,6rem); padding-bottom:4rem; }
+.shelf p { max-width:37rem; margin-bottom:1rem; }
+.shelf .eyebrow { font-size:.8rem; letter-spacing:.13em; color:var(--forest); }
+.shelf h1 { font-size:clamp(2.8rem,8vw,4.1rem); margin-bottom:.8rem; }
+.shelf .status { border-left:3px solid var(--forest); background:#e6eee7; padding:.8rem 1rem; margin:1.5rem 0; }
+.shelf a { text-decoration:underline; text-underline-offset:.2em; }
+</style>

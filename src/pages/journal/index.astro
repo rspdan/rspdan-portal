@@ -2,6 +2,10 @@
 // journal.astro · rspdan.com/journal
 // NOW ANTHROPOLOGY · Practice-Based Research Journal
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+const downloadable = new Set(readdirSync(resolve('public/journal')));
 
 const monthMap = {
   January: '01', February: '02', March: '03', April: '04',
@@ -256,19 +260,21 @@ const issuesWithMeta = issues.map((iss, i) => ({
   ...iss,
   _sortDate: dateISO(iss.date),
   _manualIdx: i,
+  _pdf: iss.num === '007' ? 'NOW_ANTHROPOLOGY_007_StanDalone_033026.pdf' : iss.file.replace('.md', '.pdf'),
 }));
 ---
 
-<BaseLayout lastUpdated="June 6, 2026" title="NOW ANTHROPOLOGY" description="Practice-Based Research Journal · The NEST Research Division">
+<BaseLayout lastUpdated="December 7, 2026" title="NOW ANTHROPOLOGY" description="Dated field notes from the work behind Nest. Read issues online or download available editions.">
 
 <section class="hero-journal">
   <div class="container">
-    <p class="eyebrow mono">📓 NEST RESEARCH DIVISION · PRACTICE-BASED RESEARCH JOURNAL</p>
+    <p class="eyebrow mono">NEST · JOURNAL ARCHIVE</p>
+    <div class="shelf-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <h1>NOW ANTHROPOLOGY</h1>
     <p class="subtitle">
-      Present-tense archaeology of a living system from the inside of the same moment.
-      Not retrospective. Not speculative. The paradox is the method.
+      Field notes from inside the work, written while it was happening. The issues are kept in their original form so you can see what changed.
     </p>
+    <a href="/start-here" class="btn btn-outline">Find a place to start</a>
   </div>
 </section>
 
@@ -300,15 +306,19 @@ const issuesWithMeta = issues.map((iss, i) => ({
         <div class="issue-actions">
           {issue.url && (
             <a href={issue.url} class="dl-link mono read-link">
-              → Read online
+              Read online →
             </a>
           )}
-          <a href={`/journal/${issue.file}`} class="dl-link mono" download>
-            ↓ .md
-          </a>
-          <a href={`/journal/${issue.file.replace('.md', '.pdf')}`} class="dl-link mono" download>
-            ↓ .pdf
-          </a>
+          {downloadable.has(issue.file) && (
+            <a href={`/journal/${issue.file}`} class="dl-link mono" download>
+              Markdown ↓
+            </a>
+          )}
+          {downloadable.has(issue._pdf) && (
+            <a href={`/journal/${issue._pdf}`} class="dl-link mono" download>
+              PDF ↓
+            </a>
+          )}
         </div>
       </article>
     ))}
@@ -493,4 +503,27 @@ const issuesWithMeta = issues.map((iss, i) => ({
     .filter-bar { flex-wrap: wrap; gap: 0.5rem; }
     .filter-count { margin-left: 0; width: 100%; }
   }
+</style>
+
+<style>
+.hero-journal{background:#f2ecdf;padding-block:3.75rem 2rem}
+.hero-journal .eyebrow,.journal-body .issue-byline,.journal-body .filter-label,.journal-body .filter-count{color:#545c53}
+.hero-journal h1{font-size:clamp(2rem,6.5vw,4rem);line-height:1.03;text-wrap:balance}
+.hero-journal .subtitle{color:#4f564c;margin-bottom:.8rem}
+.hero-journal .btn{text-decoration:underline;text-underline-offset:.2em}
+.shelf-mark{height:2rem;display:flex;align-items:end;gap:.18rem;border-bottom:1px solid #6a7969;width:6.5rem;margin-bottom:1rem;padding-left:.12rem}
+.shelf-mark i{display:block;width:.58rem;height:1.52rem;background:#345b49}
+.shelf-mark i:nth-child(3n){height:1.1rem;background:#966b43}
+.shelf-mark i:nth-child(3n + 1){height:1.7rem;background:#607f6c}
+.shelf-mark i:last-child{transform:rotate(-13deg);transform-origin:bottom}
+.journal-body .issue-list{gap:0;border-top:2px solid #6e826f}
+.journal-body .issue-card{border:0;border-bottom:1px solid #b7c1b4;border-radius:0;background:transparent;padding:1.05rem 0 1.12rem}
+.journal-body .issue-header{display:grid;grid-template-columns:3.3rem 1fr;gap:.45rem;align-items:start}
+.journal-body .issue-num{width:fit-content;border-radius:0;background:#345747;color:#fff8e8;padding:.23rem .38rem;margin-top:0}
+.journal-body .issue-meta h2{font-size:clamp(1.15rem,3.4vw,1.47rem)}
+.journal-body .issue-actions{flex-wrap:wrap;gap:.3rem .6rem}
+.journal-body .dl-link{display:inline-flex;align-items:center;min-height:32px}
+.journal-body .read-link{color:#fff8e8;background:#345747}
+.journal-body .filter-select:focus-visible{outline:2px solid #345747;outline-offset:2px}
+@media(min-width:601px){.journal-body .issue-desc,.journal-body .issue-actions{margin-left:3.75rem}}
 </style>

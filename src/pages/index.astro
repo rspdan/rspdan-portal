@@ -1,178 +1,79 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Sightline from '../components/Sightline.astro';
 ---
-<BaseLayout lastUpdated="June 6, 2026" title="Home" description="Dan Sullivan · Visual Information Specialist, Port Angeles WA">
 
-<!-- === HERO === -->
+<BaseLayout lastUpdated="December 7, 2026" title="Home" description="Dan Sullivan makes films, organizes collections, and builds tools for the people who use them. Based in Port Angeles, Washington.">
 <section class="hero">
-  <div class="container">
-    <div class="hero-eyebrow mono">PORT ANGELES, WA · VISUAL INFORMATION SPECIALIST</div>
+  <div class="container hero-layout">
+    <div class="hero-copy">
+    <p class="hero-eyebrow mono">PORT ANGELES, WASHINGTON</p>
     <h1 class="hero-title">Dan Sullivan</h1>
-    <p class="hero-sub">
-      Visual information specialist. System architect. Spatial thinker.
-      I see systems before they have names and build tools to make them visible.
-    </p>
-
+    <p class="hero-sub">I make films, work with archives, and build tools with the next person in mind.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="/#work">See my work</a>
+      <a class="btn btn-outline" href="/resume/SULLIVAN_RESUME.pdf">Résumé (PDF)</a>
+    </div>
+    </div>
+    <figure class="portrait-frame">
+      <img src="/img/dan-sullivan.jpg" alt="Dan Sullivan in a brimmed hat, with green woods behind him" width="800" height="800" />
+    </figure>
   </div>
 </section>
-
-<!-- === WORK === -->
 <section class="work" id="work">
   <div class="container">
-    <div class="section-label mono">🗂️ WORK</div>
-    <h2 class="section-title">Worlds to Explore</h2>
-
+    <h2 class="section-title">Selected work</h2>
     <div class="project-grid">
-
-      <!-- Research Card -->
-      <a href="/research" class="project-card project-card--research">
-        <div class="project-card__tag mono">PRACTICE-BASED RESEARCH</div>
-        <h3 class="project-card__title">NEST Research</h3>
-        <p class="project-card__desc">
-          A controlled experiment in human-AI co-cognition. Six independent frameworks
-          converge on the same architecture. The research is the project.
-        </p>
-        <div class="project-card__meta">
-          <span class="project-tag">NOW ANTHROPOLOGY</span>
-          <span class="project-tag">Memory Systems</span>
-          <span class="project-tag">Cognitive Architecture</span>
-        </div>
-        <div class="project-card__cta">Read the Research →</div>
+      <a href="https://www.nps.gov/media/video/view.htm?id=5ab55035-5861-4608-9483-0898dfd6aa70" class="project-card project-card--featured">
+        <Sightline kind="film" />
+        <p class="project-card__tag mono">FILM · OLYMPIC NATIONAL PARK</p>
+        <h3 class="project-card__title">Ecosystem Olympic</h3>
+        <p class="project-card__desc">I produced a film series about Olympic’s ecosystems. This episode takes you through its forests.</p>
+        <span class="project-card__cta">Watch Forest Ecosystems</span>
       </a>
-
-      <!-- Usic Card -->
-      <a href="/usic" class="project-card project-card--usic">
-        <div class="project-card__tag mono">CIRCLE OF COLORS</div>
-        <h3 class="project-card__title">Usic</h3>
-        <p class="project-card__desc">
-          Twelve keys mapped to landscape. The Circle of 5ths applied to terrain,
-          ecosystem, and narrative. A Mas Thesis in spatial music theory.
-        </p>
-        <div class="project-card__meta">
-          <span class="project-tag">Circle of 5ths</span>
-          <span class="project-tag">Waywood</span>
-          <span class="project-tag">Spatial Theory</span>
-        </div>
-        <div class="project-card__cta">View the Circle →</div>
+      <a href="/projects/photo-migration" class="project-card">
+        <Sightline kind="record" />
+        <p class="project-card__tag mono">COLLECTIONS · OLYMPIC NATIONAL PARK</p>
+        <h3 class="project-card__title">Digital Photo Migration</h3>
+        <p class="project-card__desc">I match historic photographs to their catalog records and prepare both for park staff to review before publication in NPGallery.</p>
+        <span class="project-card__cta">Read the case study</span>
       </a>
-
-      <!-- Ouch McCouch Card -->
-      <a href="https://ouchmccouch.com" class="project-card project-card--ouch" target="_blank">
-        <div class="project-card__tag mono">CREATIVE PROJECT</div>
-        <h3 class="project-card__title">Ouch McCouch</h3>
-        <p class="project-card__desc">
-          A long-form creative project · music, narrative,
-          and a world built inside the Olympic Peninsula. Something is arriving.
-        </p>
-        <div class="project-card__meta">
-          <span class="project-tag">Music</span>
-          <span class="project-tag">Narrative</span>
-          <span class="project-tag">World-building</span>
-        </div>
-        <div class="project-card__cta">Explore →</div>
+      <a href="/nest" class="project-card project-card--research">
+        <Sightline kind="nest" />
+        <p class="project-card__tag mono">STUDIO &amp; RESEARCH</p>
+        <h3 class="project-card__title">Nest</h3>
+        <p class="project-card__desc">My studio for work that has to survive a change of tools, collaborators, or plans.</p>
+        <span class="project-card__cta">About Nest</span>
       </a>
-
-      <!-- OHC Card -->
-      <a href="/ohc" class="project-card project-card--featured">
-        <div class="project-card__tag mono">OPERATIONS DASHBOARD</div>
-        <h3 class="project-card__title">Olympic Hiking Co.</h3>
-        <p class="project-card__desc">
-          A modular real-time operations dashboard for tour management.
-          Weather, road status, headcount, shuttle tracking · all in one view.
-        </p>
-        <div class="project-card__meta">
-          <span class="project-tag">Astro</span>
-          <span class="project-tag">Vercel</span>
-          <span class="project-tag">NWS API</span>
-          <span class="project-tag">Modular</span>
-        </div>
-        <div class="project-card__cta">Open Dashboard →</div>
-      </a>
-
     </div>
+    <aside class="work-wayside" aria-labelledby="field-note">
+      <p class="mono">Field tools · Olympic Hiking Co.</p>
+      <div><h3 id="field-note"><a href="/projects/field-dashboard">Before the shuttle leaves</a></h3>
+      <p>A forecast, an official road report, and a local override can sit in one dashboard without pretending they’re the same kind of information.</p></div>
+    </aside>
   </div>
 </section>
-
-<!-- === ABOUT === -->
 <section class="about" id="about">
   <div class="container">
-    <div class="section-label mono">🧭 ABOUT</div>
     <div class="about-grid">
-      <div class="about-photo">
-        <img src="/img/dan-sullivan.jpg" alt="Dan Sullivan" class="about-portrait" />
-      </div>
       <div class="about-text">
-        <h2 class="section-title">Olympic Peninsula.<br/>Systems that see.</h2>
-        <p>
-          Based in Port Angeles, WA · end of the road, edge of the continent,
-          gateway to Olympic National Park. I work at the intersection of
-          interpretive design, creative technology, and human-AI systems architecture.
-        </p>
-        <p>
-          Six years as a Visual Information Specialist at Olympic National Park
-          taught me how to organize meaning spatially · so visitors could navigate
-          a wilderness and discover what mattered. That methodology is the design
-          language for everything I build now. Operational dashboards, multi-agent
-          AI systems, navigable 3D archives, research infrastructure. The instrument
-          changes. The discipline is the same.
-        </p>
-        <p>
-          Currently running the NEST · a practice-based research project in human-AI
-          co-cognition, building persistent infrastructure for a crew of AI collaborators
-          operating across a physical fleet of machines. The project produces
-          NOW ANTHROPOLOGY, a research journal written from inside the system it studies.
-        </p>
-        <p>
-          Ouch McCouch is the creative system underneath everything · music, narrative,
-          and world-building rooted in the Olympic Peninsula.
-          The NEST is the infrastructure that finally makes extraction possible.
-        </p>
-        <p>
-          Photographer. Spatial thinker. The eye that sees systems before they have names.
-        </p>
+        <h2 class="section-title">How I start</h2>
+        <p>When I build something, I like to watch somebody try to use it. Do they know which trail to take, which photo they can print, or where the last person left off? Anthropology gave me a way to pay attention to those moments. Making things gave me a way to do something about them.</p>
+        <p>I work from Port Angeles. The Peninsula is also the ground for <a href="https://ouchmccouch.com">Ouch McCouch</a>, my ongoing fiction and music project, and <a href="/usic">Usic</a>, a map you can read in keys and colors.</p>
       </div>
       <div class="about-tags">
         <div class="tag-group">
-          <div class="tag-label mono">🛠️ SKILLS</div>
-          <div class="tags">
-            <span class="tag">Visual Information Specialist</span>
-            <span class="tag">Interpretive Design</span>
-            <span class="tag">AI Systems Architecture</span>
-            <span class="tag">Photography</span>
-            <span class="tag">Spatial Design</span>
-            <span class="tag">Operations</span>
-            <span class="tag">Web Dev</span>
-            <span class="tag">Blender / 3D</span>
-          </div>
-        </div>
-        <div class="tag-group">
-          <div class="tag-label mono">📍 LOCATION</div>
-          <div class="tags">
-            <span class="tag">Port Angeles, WA</span>
-            <span class="tag">Olympic Peninsula</span>
-            <span class="tag">PNW</span>
-          </div>
-        </div>
-        <div class="tag-group">
-          <div class="tag-label mono">📬 CONTACT</div>
+          <p class="tag-label mono">CONTACT</p>
           <div class="tags">
             <a href="mailto:rspdan@gmail.com" class="tag tag--link">rspdan@gmail.com</a>
-            <a href="https://www.linkedin.com/in/rspdan/" class="tag tag--link" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="https://www.youtube.com/rspdan" class="tag tag--link" target="_blank" rel="noopener">YouTube</a>
-          </div>
-        </div>
-        <div class="tag-group">
-          <div class="tag-label mono">📄 RESUME</div>
-          <div class="tags">
-            <a href="/resume/SULLIVAN_RESUME.pdf" class="tag tag--link" target="_blank">View Resume (PDF)</a>
-            <a href="/resume/SULLIVAN_RESUME.pdf" class="tag tag--link" download>Download</a>
+            <a href="https://www.linkedin.com/in/rspdan/" class="tag tag--link">LinkedIn</a>
+            <a href="/resume/SULLIVAN_RESUME.pdf" class="tag tag--link">Résumé (PDF)</a>
           </div>
         </div>
       </div>
     </div>
   </div>
 </section>
-
 </BaseLayout>
 
 <style>
@@ -319,4 +220,52 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .about-photo { max-width: 160px; }
   .project-grid { grid-template-columns: 1fr; }
 }
+
+/* Give the opening a face; bring the work into the first scroll. */
+.hero { padding: clamp(2.8rem, 5vw, 4.8rem) 0; }
+.hero-layout { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, .65fr); gap:clamp(2rem,6vw,6rem); align-items:center; }
+.hero-copy { min-width:0; }
+.hero-title { margin-bottom:.8rem; }
+.hero-sub { font-size:clamp(1.08rem, 2vw, 1.28rem); max-width:29rem; margin-bottom:1.55rem; }
+.hero-eyebrow, .project-card__tag, .tag-label { font-size:.78rem; letter-spacing:.12em; color:var(--forest); }
+.project-card--research .project-card__tag, .project-card--research .project-card__cta { color:var(--forest); }
+.project-card__desc, .about-text p { font-size:1rem; }
+.work, .about { padding:clamp(2.5rem, 6vw, 4rem) 0; }
+.project-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%, 285px),1fr)); }
+.about-grid { grid-template-columns:minmax(0, 1fr) minmax(0, .55fr); gap:clamp(1.75rem,6vw,5rem); }
+.about-text p a { text-decoration:underline; text-underline-offset:.15em; }
+.portrait-frame { position:relative; padding:.6rem; border:1px solid #607365; background:#e6e4db; width:min(100%, 20rem); justify-self:end; }
+.portrait-frame img { aspect-ratio:1; height:auto; object-fit:cover; width:100%; }
+@media (max-width:640px) {
+  .hero-layout { grid-template-columns:1fr; gap:1.35rem; }
+  .portrait-frame { justify-self:start; width:min(67%, 13rem); padding:.42rem; }
+  .about-grid { grid-template-columns:1fr; }
+  .project-card { padding:1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { .project-card { transition:none; } .project-card:hover { transform:none; } }
+
+</style>
+
+<style>
+.work .project-grid{grid-template-columns:1.24fr 1fr 1fr;gap:1.1rem}
+.work .project-card{padding:0 0 1rem;gap:.64rem;border:0;border-radius:0;border-top:3px solid #56766a;border-bottom:1px solid #a8b9b0;background:#edf2ee;min-width:0;box-shadow:none;transform:none}
+.work .project-card:hover .project-card__cta{text-decoration-thickness:2px}
+.work .project-card--featured{border-color:#29483c;background:#e7eee8}
+.work .project-card:nth-child(2){border-color:#9b6a48;background:#f4ede0}
+.work .project-card > :not(svg){margin-inline:1rem}
+.work .project-card__tag{letter-spacing:.11em;font-size:.65rem}
+.work .project-card__title{font-size:1.55rem}
+.work .project-card__cta{margin-top:auto;text-decoration:underline;text-underline-offset:.25em}
+.work .project-card--featured .project-card__title{font-size:1.77rem}
+.work .project-card svg{aspect-ratio:2.37;height:auto}
+@media(max-width:760px){.work .project-grid{grid-template-columns:1fr}.work .project-card svg{aspect-ratio:2.65}}
+</style>
+
+<style>
+.work-wayside{display:grid;grid-template-columns:minmax(9rem,15rem) 1fr;gap:.75rem 1.4rem;margin-top:1.5rem;padding:1.05rem 1rem;border-block:1px solid #9aafab;border-left:3px solid #53796d;background:#edf1ed}
+.work-wayside>.mono{font-size:.69rem;letter-spacing:.13em;text-transform:uppercase;color:#35594d}
+.work-wayside h3{font-size:1.48rem;line-height:1.1;margin-bottom:.32rem}
+.work-wayside h3 a{text-decoration:underline;text-underline-offset:.19em}
+.work-wayside div p{font-size:.94rem;color:#4d584f;max-width:59ch}
+@media(max-width:650px){.work-wayside{grid-template-columns:1fr;gap:.45rem}}
 </style>

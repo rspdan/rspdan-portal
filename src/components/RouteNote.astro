@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FieldPage from './FieldPage.astro';
+const {title,intro,detail,links} = Astro.props;
+---
+<BaseLayout title={title} description={intro} lastUpdated="December 7, 2026">
+  <FieldPage label="Nest · earlier work" title={title} intro={intro}>
+    <section class="field-band">
+      <h2>Where to go from here</h2>
+      <p>{detail}</p>
+      <div class="field-links">{links.map(([label,href]) => <a href={href} class="btn btn-outline">{label}</a>)}</div>
+    </section>
+  </FieldPage>
+</BaseLayout>
